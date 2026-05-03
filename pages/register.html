@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register | ChainTrace</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<header>
+    <nav class="navbar">
+        <div class="nav-logo">Chain<span>Trace</span></div>
+        <ul class="nav-links">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="track.html">Track Product</a></li>
+            <li><a href="register.html" class="active">Register</a></li>
+            <li><a href="pages/history.html">History</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <button class="btn-connect" id="walletBtn" onclick="connectWallet()">Connect Wallet</button>
+    </nav>
+</header>
+
+<main class="section-register">
+    <div class="container register-container">
+
+    <!-- Title -->
+    <h1>Register for ChainTrace</h1>
+    <p class="register-sub">Choose your participation level and create your account</p>
+
+    <!-- Role Tabs -->
+    <div class="role-tabs">
+        <button class="tab active" onclick="selectRole('Consumer', this)">Consumer</button>
+        <button class="tab" onclick="selectRole('Supplier', this)">Supplier</button>
+        <button class="tab" onclick="selectRole('Manufacturer', this)">Manufacturer</button>
+        <button class="tab" onclick="selectRole('Distributor', this)">Distributor</button>
+    </div>
+
+    <div id="roleDesc" class="role-desc">
+        Consumer: View product history and verify authenticity.
+    </div>
+
+    <!-- Form -->
+    <form id="registerForm" class="register-form" onsubmit="handleRegister(event)">
+
+        <div class="form-row">
+    <input type="text" id="name" placeholder="Full Name">
+    <input type="email" id="email" placeholder="Email Address">
+</div>
+        <input type="password" id="password" placeholder="Password (min 8 characters)">
+        
+        <div class="form-row">
+            <input type="text" id="wallet" placeholder="Wallet Address (optional)">
+            <button type="button" onclick="autoFillWallet()">Auto-fill</button>
+        </div>
+
+        <label>
+            <input type="checkbox" id="terms"> I agree to Terms of Use and Privacy Policy
+        </label>
+
+        <label>
+            <input type="checkbox" id="gdpr"> I consent to data processing (GDPR)
+        </label>
+
+        <button type="submit" class="btn btn-blue full">Register Account</button>
+
+        <p id="formError" class="track-error"></p>
+        <p id="formSuccess" class="success-msg"></p>
+
+    </form>
+
+</main>
+
+<footer class="site-footer">
+    <p>© 2026 ChainTrace</p>
+</footer>
+
+<!-- ================= JS ================= -->
+<script>
+
+let selectedRole = "Consumer";
+let connected = false;
+
+// 🔹 Wallet Button
+function connectWallet() {
+    const btn = document.getElementById("walletBtn");
+    if (!connected) {
+        btn.textContent = "0x3a...9F2b";
+        btn.style.background = "#059669";
+        connected = true;
+    } else {
+        btn.textContent = "Connect Wallet";
+        btn.style.background = "";
+        connected = false;
+    }
+}
+
+// 🔹 Role Tabs
+function selectRole(role, el) {
+    selectedRole = role;
+
+    document.querySelectorAll(".tab").forEach(btn => btn.classList.remove("active"));
+    el.classList.add("active");
+
+    document.getElementById("roleDesc").innerText =
+        role + ": " + getRoleDescription(role);
+}
+
+function getRoleDescription(role) {
+    const desc = {
+        Consumer: "View product history and verify authenticity.",
+        Supplier: "Upload product origin data.",
+        Manufacturer: "Record production details.",
+        Distributor: "Track shipment and delivery."
+    };
+    return desc[role];
+}
+
+// 🔹 Auto-fill Wallet (dummy)
+function autoFillWallet() {
+    document.getElementById("wallet").value = "0x3a9F...AB12";
+}
+
+// 🔹 Form Validation
+function handleRegister(e) {
+    e.preventDefault();
+
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value.trim();
+    const terms = document.getElementById("terms").checked;
+    const gdpr = document.getElementById("gdpr").checked;
+
+    const error = document.getElementById("formError");
+    const success = document.getElementById("formSuccess");
+
+    error.innerText = "";
+    success.innerText = "";
+
+    if (!name || !email || !password) {
+        error.innerText = "All fields are required.";
+        return;
+    }
+
+    if (password.length < 8) {
+        error.innerText = "Password must be at least 8 characters.";
+        return;
+    }
+
+    if (!terms || !gdpr) {
+        error.innerText = "You must accept terms and GDPR.";
+        return;
+    }
+
+    // ✅ Success
+    success.innerText = "Registration successful as " + selectedRole + "!";
+}
+
+</script>
+
+</body>
+</html>

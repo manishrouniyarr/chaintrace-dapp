@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChainTrace | Blockchain Supply Chain dApp</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header>
+        <nav class="navbar">
+            <div class="nav-logo">Chain<span>Trace</span></div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="pages/about.html">About</a></li>
+                <li><a href="pages/track.html">Track Product</a></li>
+                <li><a href="pages/register.html">Register</a></li>
+                <li><a href="pages/history.html">History</a></li>
+                <li><a href="pages/contact.html">Contact</a></li>
+            </ul>
+            <button class="btn-connect" id="walletBtn" onclick="connectWallet()">Connect Wallet</button>
+            <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+                <span></span><span></span><span></span>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+
+        <section class="hero">
+            <div class="hero-inner">
+                <span class="hero-tag">&#x26D3; BLOCKCHAIN SUPPLY CHAIN dApp</span>
+                <h1>Transparent Supply Chain<br>on the <span class="teal">Blockchain</span></h1>
+                <p>Track any product from origin to destination &mdash; securely, immutably, instantly.</p>
+                <div class="hero-btns">
+                    <a href="pages/track.html" class="btn btn-blue">Scan a Product</a>
+                    <a href="pages/about.html" class="btn btn-outline">Learn More</a>
+                </div>
+            </div>
+        </section>
+
+        <div class="intro-line">
+            A decentralised application (dApp) providing full traceability of goods globally.
+        </div>
+
+        <section class="section-info">
+            <div class="container">
+                <div class="cards-3">
+                    <div class="info-card">
+                        <div class="card-icon teal-icon">&#x1F517;</div>
+                        <h3 class="teal">What We Do</h3>
+                        <p>Transparent tracking of goods on-chain. Every supply chain event recorded as an immutable blockchain transaction.</p>
+                    </div>
+                    <div class="info-card">
+                        <div class="card-icon purple-icon">&#x1F6E1;&#xFE0F;</div>
+                        <h3 class="purple">Why It Matters</h3>
+                        <p>Reduces fraud and manual errors in global logistics. Consumers can verify authenticity in seconds.</p>
+                    </div>
+                    <div class="info-card">
+                        <div class="card-icon amber-icon">&#x1F680;</div>
+                        <h3 class="amber">How to Join</h3>
+                        <p>Register as a node or end user. Connect your MetaMask wallet and start tracking or uploading product data.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-roles">
+            <div class="container">
+                <h2 class="section-title">Participation Levels</h2>
+                <div class="cards-4">
+                    <div class="role-card">
+                        <div class="role-icon">&#x1F331;</div>
+                        <h3>Supplier</h3>
+                        <p>Upload product data to the blockchain at point of origin.</p>
+                    </div>
+                    <div class="role-card">
+                        <div class="role-icon">&#x1F3ED;</div>
+                        <h3>Manufacturer</h3>
+                        <p>Record processing steps and quality checks on-chain.</p>
+                    </div>
+                    <div class="role-card">
+                        <div class="role-icon">&#x1F69A;</div>
+                        <h3>Distributor</h3>
+                        <p>Log shipment and transit data at every checkpoint.</p>
+                    </div>
+                    <div class="role-card">
+                        <div class="role-icon">&#x1F464;</div>
+                        <h3>Consumer</h3>
+                        <p>Scan product &amp; view full blockchain history instantly.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-cta">
+            <div class="container">
+                <h2>Ready to track a product?</h2>
+                <p>Enter a product ID or scan a QR code to see its full blockchain journey.</p>
+                <div class="cta-row">
+                    <input type="text" id="productInput" placeholder="[ Product ID input field ]" />
+                    <button onclick="handleSearch()">Search</button>
+                </div>
+                <div id="ctaError" class="cta-error" style="display:none;">Please enter a Product ID.</div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="nav-logo">Chain<span>Trace</span></div>
+                    <p>A decentralised application (dApp) providing full traceability of goods on the blockchain. Transparent. Immutable. Instant.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Pages</h4>
+                    <a href="index.html">Home</a>
+                    <a href="pages/about.html">About Blockchain</a>
+                    <a href="pages/track.html">Track a Product</a>
+                    <a href="pages/register.html">Register</a>
+                    <a href="pages/contact.html">Contact &amp; FAQ</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Legal</h4>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Use</a>
+                    <a href="#">Cookie Policy</a>
+                    <a href="#">GDPR Notice</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Connect</h4>
+                    <a href="mailto:support@chaintrace.io">support@chaintrace.io</a>
+                    <a href="#">Twitter / X: @ChainTrace</a>
+                    <a href="#">LinkedIn: ChainTrace Official</a>
+                    <a href="#">GitHub: github.com/chaintrace</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>Privacy Policy | Terms of Use | Contact Us | Social Links</span>
+                <span>&copy; 2026 ChainTrace dApp. All rights reserved.</span>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function connectWallet() {
+            var btn = document.getElementById('walletBtn');
+            btn.textContent = '0x3a...9F2b';
+            btn.style.background = '#059669';
+        }
+        function toggleMenu() {
+            document.getElementById('navLinks').classList.toggle('open');
+        }
+        function handleSearch() {
+            var val = document.getElementById('productInput').value.trim();
+            var err = document.getElementById('ctaError');
+            if (!val) { err.style.display = 'block'; return; }
+            err.style.display = 'none';
+            window.location.href = 'pages/track.html?id=' + encodeURIComponent(val);
+        }
+        document.addEventListener('DOMContentLoaded', function() {
+            var inp = document.getElementById('productInput');
+            if (inp) inp.addEventListener('keydown', function(e) { if (e.key === 'Enter') handleSearch(); });
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact & FAQ | ChainTrace</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<header>
+    <nav class="navbar">
+        <div class="nav-logo">Chain<span>Trace</span></div>
+        <ul class="nav-links">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="track.html">Track Product</a></li>
+            <li><a href="register.html">Register</a></li>
+            <li><a href="pages/history.html">History</a></li>
+            <li><a href="contact.html" class="active">Contact</a></li>
+        </ul>
+        <button class="btn-connect" id="walletBtn" onclick="connectWallet()">Connect Wallet</button>
+    </nav>
+</header>
+
+<main class="container">
+
+    <!-- Banner -->
+    <section class="page-banner teal-bg">
+        <h1>Contact Us & FAQ</h1>
+        <p>Get in touch or find answers to common questions</p>
+    </section>
+
+    <!-- CONTACT FORM -->
+    <div class="contact-form">
+        <h2>Send Us a Message</h2>
+
+        <form onsubmit="handleContact(event)">
+
+            <!-- Name + Email -->
+            <div class="form-row">
+                <input type="text" id="cname" placeholder="Name">
+                <input type="email" id="cemail" placeholder="Email">
+            </div>
+
+            <!-- Subject -->
+            <input type="text" id="csubject" placeholder="Subject">
+
+            <!-- Message -->
+            <textarea id="cmessage" placeholder="Message"></textarea>
+
+            <!-- Button -->
+            <button type="submit" class="btn btn-blue">Send Message</button>
+
+            <!-- Messages -->
+            <p id="contactError" class="track-error"></p>
+            <p id="contactSuccess" class="success-msg"></p>
+
+        </form>
+    </div>
+
+    <!-- FAQ SECTION -->
+    <div class="faq-section">
+        <h2>Frequently Asked Questions</h2>
+
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFAQ(this)">What is a dApp?</div>
+            <div class="faq-answer">A decentralized application that runs on blockchain.</div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFAQ(this)">How much does a lookup cost?</div>
+            <div class="faq-answer">A small gas fee is charged per lookup.</div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFAQ(this)">How do I register as a node?</div>
+            <div class="faq-answer">Go to Register page and select your role.</div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFAQ(this)">Is my data private?</div>
+            <div class="faq-answer">Yes, personal data is stored off-chain securely.</div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFAQ(this)">What wallet do I need?</div>
+            <div class="faq-answer">MetaMask or any Ethereum-compatible wallet.</div>
+        </div>
+
+    </div>
+
+    <!-- Direct Contact -->
+    <section class="direct-contact">
+        <p>Email: support@chaintrace.io</p>
+        <p>Twitter/X: @ChainTrace</p>
+        <p>LinkedIn: ChainTrace Official</p>
+        <p>GitHub: github.com/chaintrace</p>
+    </section>
+
+</main>
+
+<footer class="site-footer">
+    <p>© 2026 ChainTrace</p>
+</footer>
+
+</body>
+</html>
+
+<!-- ================= JS ================= -->
+<script>
+
+let connected = false;
+
+function connectWallet() {
+    const btn = document.getElementById("walletBtn");
+    if (!connected) {
+        btn.textContent = "0x3a...9F2b";
+        btn.style.background = "#059669";
+        connected = true;
+    } else {
+        btn.textContent = "Connect Wallet";
+        btn.style.background = "";
+        connected = false;
+    }
+}
+
+// 🔹 Contact Form Validation
+function handleContact(e) {
+    e.preventDefault();
+
+    const name = document.getElementById("cname").value.trim();
+    const email = document.getElementById("cemail").value.trim();
+    const msg = document.getElementById("cmessage").value.trim();
+
+    const error = document.getElementById("contactError");
+    const success = document.getElementById("contactSuccess");
+
+    error.innerText = "";
+    success.innerText = "";
+
+    if (!name || !email || !msg) {
+        error.innerText = "Please fill all required fields.";
+        return;
+    }
+
+    success.innerText = "Message sent successfully!";
+}
+
+// 🔹 FAQ Accordion
+function toggleFAQ(el) {
+    const answer = el.nextElementSibling;
+
+    if (answer.style.display === "block") {
+        answer.style.display = "none";
+    } else {
+        document.querySelectorAll(".faq-answer").forEach(a => a.style.display = "none");
+        answer.style.display = "block";
+    }
+}
+
+</script>
+
+</body>
+</html>

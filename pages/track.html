@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Track Product | ChainTrace</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<header>
+    <nav class="navbar">
+        <div class="nav-logo">Chain<span>Trace</span></div>
+        <ul class="nav-links">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="track.html" class="active">Track Product</a></li>
+            <li><a href="register.html">Register</a></li>
+            <li><a href="pages/history.html">History</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <button class="btn-connect" id="walletBtn" onclick="connectWallet()">Connect Wallet</button>
+    </nav>
+</header>
+
+<main>
+
+<!-- Title -->
+<section class="section-track">
+    <div class="container">
+
+        <h1 class="section-title">Track a Product</h1>
+
+        <div class="track-box">
+            <input id="trackInput" placeholder="Enter Product ID or transaction hash...">
+            <button onclick="trackAsset()">Search</button>
+        </div>
+
+        <p id="trackError" class="track-error"></p>
+
+    </div>
+</section>
+
+<!-- Result Display -->
+<section class="container">
+    <div id="resultDisplay"></div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+    <p>© 2026 ChainTrace</p>
+</footer>
+
+<!-- ================= JS ================= -->
+<script>
+
+let connected = false;
+
+function connectWallet() {
+    const btn = document.getElementById("walletBtn");
+
+    if (!connected) {
+        btn.textContent = "0x3a...9F2b";
+        btn.style.background = "#059669";
+        connected = true;
+    } else {
+        btn.textContent = "Connect Wallet";
+        btn.style.background = "";
+        connected = false;
+    }
+}
+
+
+function trackAsset() {
+    const input = document.getElementById('trackInput');
+    const display = document.getElementById('resultDisplay');
+
+    let id = input.value.trim();
+
+    // ✅ Read from URL (?batch=)
+    const params = new URLSearchParams(window.location.search);
+    const urlBatch = params.get("batch");
+
+    if (urlBatch) {
+        id = urlBatch;
+        input.value = urlBatch;
+    }
+
+    if (!id) {
+        document.getElementById("trackError").innerText = "Please enter a valid Product ID.";
+        display.innerHTML = "";
+        return;
+    }
+
+    const mockData = {
+        name: "Arabica Coffee",
+        batch: id,
+        origin: "Ethiopia",
+        currentLocation: "Rotterdam",
+        status: "In Transit",
+        timeline: [
+            { step: "Farm", location: "Ethiopia", date: "2026-01-10", hash: "0xabc...001" },
+            { step: "Mill", location: "Addis Ababa", date: "2026-01-18", hash: "0xabc...002" },
+            { step: "Port of Djibouti", location: "Djibouti", date: "2026-02-01", hash: "0xabc...003" },
+            { step: "Arrival Port", location: "Rotterdam", date: "2026-02-20", hash: "0xabc...004", current: true }
+        ]
+    };
+
+    const timelineHTML = mockData.timeline.map(item => `
+        <div class="timeline-step ${item.current ? 'timeline-current' : ''}">
+            <div class="timeline-dot ${item.current ? 'dot-amber' : 'dot-teal'}"></div>
+            <div class="timeline-content">
+                <strong>${item.step}</strong> — ${item.location}
+                <span class="timeline-date">${item.date}</span>
+                <span class="timeline-hash">${item.hash}</span>
+            </div>
+        </div>
+    `).join('');
+
+    display.innerHTML = `
+        <div class="result-header">
+            Product Result: ${mockData.name} — Batch #${mockData.batch}
+        </div>
+
+        <div class="result-body">
+            <div class="result-summary">
+                <h3 class="summary-title">Product Summary</h3>
+                <ul class="summary-list">
+                    <li><span>Name</span><strong>${mockData.name}</strong></li>
+                    <li><span>Origin</span><strong>${mockData.origin}</strong></li>
+                    <li><span>Batch</span><strong>${mockData.batch}</strong></li>
+                    <li><span>Current Location</span><strong>${mockData.currentLocation}</strong></li>
+                    <li><span>Status</span>
+                        <strong class="status-badge">${mockData.status}</strong>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="result-map">
+                <div class="map-placeholder">
+                    🗺️ Interactive Map<br>
+                    <small>Google Maps / Leaflet.js</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="result-timeline">
+            <h3 class="summary-title">Journey History</h3>
+            <div class="timeline">
+                ${timelineHTML}
+            </div>
+        </div>
+
+        <div class="fee-notice">
+            ⚠️ A small transaction fee (gas) is charged per lookup.
+        </div>
+    `;
+}
+
+
+// ✅ Auto run when page loads
+document.addEventListener("DOMContentLoaded", () => {
+    trackAsset();
+
+    // Enter key support
+    document.getElementById("trackInput").addEventListener("keydown", function(e) {
+        if (e.key === "Enter") trackAsset();
+    });
+});
+
+</script>
+
+</body>
+</html>

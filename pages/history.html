@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Journey History | ChainTrace</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<header>
+    <nav class="navbar">
+        <div class="nav-logo">Chain<span>Trace</span></div>
+        <ul class="nav-links">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="track.html">Track Product</a></li>
+            <li><a href="register.html">Register</a></li>
+            <li><a href="history.html">History</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <button class="btn-connect" id="walletBtn" onclick="connectWallet()">Connect Wallet</button>
+    </nav>
+</header>
+
+<main class="container">
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+        Home > Track Product > <span id="batchId">Batch</span> History
+    </div>
+
+    <!-- Map + Stats -->
+    <div class="history-grid">
+
+        <!-- Map -->
+        <div class="history-map">
+            <div class="map-placeholder">
+                🗺️ Interactive World Map<br>
+                <small>Route visualization (Leaflet / Google Maps)</small>
+            </div>
+        </div>
+
+        <!-- Stats -->
+        <div class="history-stats">
+            <div class="stat-card">
+                <h3>Total Distance</h3>
+                <p>12,400 km</p>
+            </div>
+            <div class="stat-card">
+                <h3>Total Steps</h3>
+                <p>4 Checkpoints</p>
+            </div>
+            <div class="stat-card amber">
+                <h3>Status</h3>
+                <p>In Transit</p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Table -->
+    <div class="history-table">
+        <h2>Blockchain Ledger</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Step</th>
+                    <th>Location</th>
+                    <th>Date / Time</th>
+                    <th>Transaction Hash</th>
+                </tr>
+            </thead>
+            <tbody id="tableBody"></tbody>
+        </table>
+    </div>
+
+    <!-- Buttons -->
+    <div class="history-actions">
+        <button class="btn">Download PDF Report</button>
+        <button class="btn-outline">Verify on Etherscan</button>
+    </div>
+
+</main>
+
+<footer class="site-footer">
+    <p>© 2026 ChainTrace</p>
+</footer>
+
+<!-- ================= JS ================= -->
+<script>
+
+let connected = false;
+
+function connectWallet() {
+    const btn = document.getElementById("walletBtn");
+    if (!connected) {
+        btn.textContent = "0x3a...9F2b";
+        btn.style.background = "#059669";
+        connected = true;
+    } else {
+        btn.textContent = "Connect Wallet";
+        btn.style.background = "";
+        connected = false;
+    }
+}
+
+// 🔥 Load Data from URL
+document.addEventListener("DOMContentLoaded", () => {
+
+    const params = new URLSearchParams(window.location.search);
+    const batch = params.get("batch") || "TX8842A";
+
+    document.getElementById("batchId").innerText = batch;
+
+    const data = [
+        { step: "Farm", location: "Ethiopia", date: "2026-01-10", hash: "0xabc...001" },
+        { step: "Mill", location: "Addis Ababa", date: "2026-01-18", hash: "0xabc...002" },
+        { step: "Port", location: "Djibouti", date: "2026-02-01", hash: "0xabc...003" },
+        { step: "Arrival", location: "Rotterdam", date: "2026-02-20", hash: "0xabc...004", current: true }
+    ];
+
+    const table = document.getElementById("tableBody");
+
+    table.innerHTML = data.map(row => `
+        <tr class="${row.current ? 'current-row' : ''}">
+            <td>${row.step}</td>
+            <td>${row.location}</td>
+            <td>${row.date}</td>
+            <td class="hash">${row.hash}</td>
+        </tr>
+    `).join("");
+});
+
+</script>
+
+</body>
+</html>
